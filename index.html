@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendamento Barbearia — Prévia demonstrativa</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#141414;color:#f2f2f2}
+header{background:#000;padding:28px 20px;border-bottom:3px solid #c9a227}
+main{max-width:960px;margin:0 auto;padding:20px}
+nav button{margin:4px;padding:10px 16px;border:0;border-radius:8px;background:#333;color:#fff;cursor:pointer;font-weight:600}
+nav button.ativo{background:#c9a227;color:#000}
+section{background:#1f1f1f;border-radius:12px;padding:20px;margin-top:16px}
+label{display:block;margin:12px 0 4px}select,input{width:100%;padding:10px;border-radius:8px;border:1px solid #555;background:#111;color:#fff}
+.acao{background:#c9a227;color:#000;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;font-weight:700;margin-top:16px}
+.aviso{background:#3a320f;border:1px solid #c9a227;padding:12px;border-radius:8px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #444;text-align:left}
+</style>
+</head>
+<body>
+<header><h1>Barbearia — Agendamento</h1><p>Cliente · Barbeiro · Financeiro · Cursos</p></header>
+<main>
+<p class="aviso"><strong>Prévia demonstrativa:</strong> simulação no navegador, com dados fictícios. Nenhum dado é enviado a servidor.</p>
+<nav>
+<button data-aba="cliente" class="ativo">Cliente</button>
+<button data-aba="barbeiro">Barbeiro</button>
+<button data-aba="financeiro">Financeiro</button>
+<button data-aba="cursos">Cursos</button>
+</nav>
+
+<section id="cliente">
+<h2>Agendar horário</h2>
+<label>Seu nome (fictício)</label><input id="nome" value="Cliente Exemplo">
+<label>Serviço</label>
+<select id="servico"><option value="40">Corte — R$ 40,00</option><option value="30">Barba — R$ 30,00</option><option value="65">Corte + barba — R$ 65,00</option></select>
+<label>Barbeiro</label>
+<select id="barbeiroSel"><option>Barbeiro A</option><option>Barbeiro B</option></select>
+<label>Horário</label>
+<select id="horario"><option>09:00</option><option>10:00</option><option>14:00</option><option>16:00</option></select>
+<button class="acao" id="agendar">Confirmar agendamento</button>
+<p id="confirmacao"></p>
+</section>
+
+<section id="barbeiro" hidden>
+<h2>Agenda do barbeiro</h2>
+<ul id="agenda"><li>08:00 — Cliente fictício (corte)</li></ul>
+</section>
+
+<section id="financeiro" hidden>
+<h2>Financeiro (simulação)</h2>
+<table><tr><th>Item</th><th>Valor</th></tr>
+<tr><td>Receita do dia (base fictícia)</td><td>R$ 320,00</td></tr>
+<tr><td>Novos agendamentos nesta prévia</td><td id="novos">R$ 0,00</td></tr>
+<tr><th>Total simulado</th><th id="total">R$ 320,00</th></tr></table>
+</section>
+
+<section id="cursos" hidden>
+<h2>Cursos</h2>
+<ul>
+<li>Formação de barbeiro — turma fictícia <button class="inscrever">Inscrever-se</button></li>
+<li>Aperfeiçoamento em degradê — turma fictícia <button class="inscrever">Inscrever-se</button></li>
+</ul>
+<p id="inscricao"></p>
+</section>
+
+<p><small>Vitrine de portfólio de Lucas da Silva Souza · Stack do sistema completo: TypeScript e React.</small></p>
+</main>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){
+document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('ativo')});
+b.classList.add('ativo');
+['cliente','barbeiro','financeiro','cursos'].forEach(function(id){document.getElementById(id).hidden=id!==b.dataset.aba;});
+};});
+var extra=0;
+function moeda(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+document.getElementById('agendar').onclick=function(){
+var s=document.getElementById('servico');
+var texto=document.getElementById('horario').value+' — '+document.getElementById('nome').value+' ('+s.options[s.selectedIndex].text+') com '+document.getElementById('barbeiroSel').value;
+var li=document.createElement('li');li.textContent=texto;
+document.getElementById('agenda').appendChild(li);
+extra+=Number(s.value);
+document.getElementById('novos').textContent=moeda(extra);
+document.getElementById('total').textContent=moeda(320+extra);
+document.getElementById('confirmacao').textContent='Agendamento confirmado (simulação): '+texto;
+};
+document.querySelectorAll('.inscrever').forEach(function(b){b.onclick=function(){
+document.getElementById('inscricao').textContent='Inscrição registrada (simulação).';b.disabled=true;b.textContent='Inscrito';
+};});
+</script>
+</body>
+</html>
